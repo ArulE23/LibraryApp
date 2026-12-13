@@ -1,14 +1,27 @@
-﻿using Spectre.Console;
-
-AnsiConsole.MarkupLine("[green]Hello, World![/]");
-
-int total = 0;
-for (int i = 0; i <= 5; i++)
+﻿List<int> numInts = [];
+List<double> numDoubles = [];
+Console.WriteLine("Enter numbers:");
+while (true)
 {
-  total += i;
-  Console.WriteLine($"i = {i}, total = {total}");
+    string? numInput = Console.ReadLine();
+    if (numInput == null || string.Equals(numInput.Trim(), "quit", StringComparison.OrdinalIgnoreCase))
+    {
+        break;
+    }
+    else if (int.TryParse(numInput, out int numInt))
+    {
+        numInts.Add(numInt);
+    }
+    else if (double.TryParse(numInput, out double numDouble))
+    {
+        numDoubles.Add(numDouble);
+    }
+    else
+    {
+        Console.WriteLine("Not a number!");
+    }
 }
-
-Console.Write("Type a number: ");
-string? input = Console.ReadLine();
-Console.WriteLine($"You typed: {input}");
+string numIntsStr = string.Join(", ", numInts);
+string numDoublesStr = string.Join(", ", numDoubles);
+Console.WriteLine($"Integers entered: {numIntsStr}");
+Console.WriteLine($"Doubles entered: {numDoublesStr}");
